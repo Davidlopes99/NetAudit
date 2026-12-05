@@ -2,6 +2,8 @@ import socket
 import ipaddress
 import argparse
 import errno
+from math import isfinite
+import sys
 import time
 
 PORTAS = {
@@ -339,7 +341,7 @@ def salvar_relatorio(relatorio, nome_arquivo):
         arquivo.write(relatorio)
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(
         description=(
             "NetAudit - Auditoria básica de serviços em rede"
@@ -384,12 +386,12 @@ def main():
         ),
     )
 
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
 
     try:
-        if args.timeout <= 0:
+        if not isfinite(args.timeout) or args.timeout <= 0:
             raise ValueError(
-                "O timeout deve ser maior que zero."
+                "O timeout deve ser finito e maior que zero."
             )
 
         ips = gerar_ips(
@@ -426,26 +428,32 @@ def main():
         print(
             f"Relatório salvo em: {nome_arquivo}"
         )
+        return 0
 
     except ipaddress.AddressValueError:
         print(
             "Erro: um dos endereços IP informados "
-            "não é um IPv4 válido."
+            "não é um IPv4 válido.",
+            file=sys.stderr,
         )
+        return 2
 
     except ValueError as erro:
-        print(f"Erro: {erro}")
+        print(f"Erro: {erro}", file=sys.stderr)
+        return 2
 
     except OSError as erro:
         print(
             f"Erro ao salvar ou executar a auditoria: "
-            f"{erro}"
+            f"{erro}",
+            file=sys.stderr,
         )
+        return 1
 
     except KeyboardInterrupt:
-        print()
-        print("Execução interrompida pelo usuário.")
+        print("Execução interrompida pelo usuário.", file=sys.stderr)
+        return 130
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
