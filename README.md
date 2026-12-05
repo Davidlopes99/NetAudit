@@ -1,24 +1,15 @@
 # NetAudit
 
-Sistema de Auditoria Básica de Serviços em Rede.
+A Python command-line tool for basic network service auditing. It summarizes hosts, TCP services, and risk classifications in a report that can support a manual review of an authorized test environment.
 
-## Objetivo
+## What the report covers
 
-Identificar hosts ativos, portas abertas e classificar riscos básicos de segurança em uma rede.
+- Hosts detected in the supplied address range.
+- Open TCP ports and identified services.
+- Basic risk classifications for review.
 
-## Funcionalidades
+The application entry point is [NetAudit.py](NetAudit.py). It accepts a start and an end address. Use results as an inventory and triage aid and verify any findings before acting on them.
 
-- Descoberta de hosts
-- Varredura de portas TCP
-- Identificação de serviços
-- Classificação de risco
-- Relatório final
+## Contributors
 
-## Execução
-
-```bash
-python NetAudit.py 192.168.1.1 192.168.1.20
-
-## Desenvolvedores
-- David Lopes
-- Lucas Levy
+David Lopes and Lucas Levy.
