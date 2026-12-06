@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>NetAudit | Report Viewer</title>
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.mjs"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to report</a>
+<header class="mast"><div class="wrap mast-inner">
+  <a class="brand" href="./"><span class="mark" aria-hidden="true">N</span> NetAudit</a>
+  <a href="https://github.com/Davidlopes99/NetAudit">Source &amp; CLI guide ↗</a>
+</div></header>
+<main class="wrap" id="main" tabindex="-1">
+  <section class="intro">
+    <h1>Network audit<br class="desktop"> report viewer</h1>
+    <p>Explore the TCP connection results recorded by the NetAudit CLI. Open a fictional example or import your own NetAudit text report.</p>
+    <p class="privacy">Your file stays in this browser tab. The viewer performs no network probes.</p>
+  </section>
+  <section class="panel report-controls" aria-label="Report source">
+    <div><label for="example">Fictional example</label><select id="example"></select></div>
+    <div><label class="button" for="file">Import NetAudit TXT</label><input type="file" id="file" accept=".txt,text/plain" aria-describedby="notice"></div>
+    <p id="notice" role="status"></p>
+  </section>
+  <section aria-labelledby="report-title" class="report">
+    <div class="report-head"><div><p id="origin" class="eyebrow"></p><h2 id="report-title"></h2><p id="metadata" class="muted"></p></div><button id="export" type="button">Download filtered JSON</button></div>
+    <div id="metrics" class="metrics"></div>
+    <div class="charts">
+      <section class="panel" aria-labelledby="risk-title"><h3 id="risk-title">Rule-based risk labels</h3><p class="muted">Responding hosts only. Labels reflect open port numbers.</p><div id="risk-chart"></div></section>
+      <section class="panel" aria-labelledby="ports-title"><h3 id="ports-title">Most common open ports</h3><p class="muted">Up to six ports, ranked by hosts reporting them open.</p><div id="port-chart"></div></section>
+    </div>
+  </section>
+  <section class="panel inventory" aria-labelledby="hosts-title">
+    <h2 id="hosts-title">Host records</h2>
+    <div class="filters">
+      <div><label for="query">Search IP, port or label</label><input type="search" id="query" placeholder="e.g. 443 or HTTPS"></div>
+      <div><label for="status">Response</label><select id="status"><option value="">All responses</option><option>Responded</option><option>No response</option></select></div>
+      <div><label for="risk">Risk label</label><select id="risk"><option value="">All labels</option><option>High</option><option>Medium</option><option>Low</option><option>Undefined</option></select></div>
+    </div>
+    <div class="pager"><p id="count" role="status"></p><div><button type="button" id="previous">Previous</button><button type="button" id="next">Next</button></div></div>
+    <div id="records"></div>
+  </section>
+  <details class="panel compare"><summary>Compare the fictional examples</summary><div id="comparison"></div></details>
+  <footer><h2>Reading the results</h2>
+    <p><strong>Responded</strong> means a TCP connection was accepted or explicitly refused. <strong>No response</strong> is inconclusive. Service labels are conventional port mappings. Risk labels are CLI heuristics and provide no evidence of a vulnerability.</p>
+    <p>Investigate real results only in environments you own or are authorized to assess.</p>
+  </footer>
+</main>
+</body>
+</html>
