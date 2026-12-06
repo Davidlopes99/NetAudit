@@ -6,6 +6,8 @@ from math import isfinite
 import sys
 import time
 
+MAX_HOSTS = 1024
+
 PORTAS = {
     21: "FTP",
     22: "SSH",
@@ -41,6 +43,9 @@ def gerar_ips(ip_inicial, ip_final):
         raise ValueError(
             "O IP inicial não pode ser maior que o IP final."
         )
+
+    if int(fim) - int(inicio) + 1 > MAX_HOSTS:
+        raise ValueError(f"A faixa deve conter no máximo {MAX_HOSTS} endereços IPv4.")
 
     return [
         str(ipaddress.IPv4Address(ip))
@@ -142,18 +147,12 @@ def converter_portas(texto):
         portas = [
             int(porta.strip())
             for porta in texto.split(",")
-            if porta.strip()
         ]
 
     except ValueError as erro:
         raise ValueError(
             "As portas devem ser números separados por vírgula."
         ) from erro
-
-    if not portas:
-        raise ValueError(
-            "É necessário informar pelo menos uma porta."
-        )
 
     for porta in portas:
         if porta < 1 or porta > 65535:
@@ -355,7 +354,7 @@ def main(argv=None):
 
     parser.add_argument(
         "ip_final",
-        help="Último endereço IPv4 da faixa",
+        help=f"Último IPv4 da faixa (máximo de {MAX_HOSTS} endereços)",
     )
 
     parser.add_argument(
@@ -399,7 +398,7 @@ def main(argv=None):
             args.ip_final
         )
 
-        if args.portas:
+        if args.portas is not None:
             portas = converter_portas(args.portas)
         else:
             portas = list(PORTAS.keys())
