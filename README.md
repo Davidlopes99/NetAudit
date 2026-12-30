@@ -1,12 +1,12 @@
 # NetAudit
 
-NetAudit is a Python CLI for collecting basic TCP reachability observations in an authorized IPv4 environment. It turns connection outcomes into a text report suitable for manual review and comparison.
+NetAudit is a collaborative **Python CLI** for collecting basic TCP reachability observations in an authorized IPv4 environment and generating structured text reports for manual review. It is paired with a passive static browser viewer (an AI-assisted companion) for inspecting saved TXT reports locally without probing any network.
 
-[Open the interactive report viewer](https://davidlopes99.github.io/NetAudit/) · [Technical interview notes](INTERVIEW.md) · [GitHub Actions](https://github.com/Davidlopes99/NetAudit/actions)
+[Portfolio case study](https://davidlopes99.github.io/projetos/netaudit/) · [Passive report viewer](https://davidlopes99.github.io/NetAudit/) · [Design & scope notes](DESIGN.md) · [GitHub Actions](https://github.com/Davidlopes99/NetAudit/actions)
 
-[![Report viewer showing the fictional Web subnet and its summary](screenshots/viewer-desktop.png)](https://davidlopes99.github.io/NetAudit/)
+[![Passive NetAudit report viewer showing the fictional Web subnet and its summary](screenshots/viewer-desktop.png)](https://davidlopes99.github.io/NetAudit/)
 
-## Run locally
+## Run the original Python CLI locally
 
 Use Python 3.12 or later. The CLI uses the Python standard library. Clone the repository and run the commands from its root.
 
@@ -36,11 +36,11 @@ python NetAudit.py 127.0.0.1 127.0.0.1 --portas 8765 --timeout 0.2 --output loop
 
 The CLI checks an inclusive range of up to 1,024 IPv4 addresses. Its Portuguese UTF-8 report records the tested ports, timeout, host observations, rule reasons where available and totals. Collection is sequential. Runtime depends on the number of host/port pairs and their response times. The scope is TCP reachability. Service identity, product versions, UDP and vulnerabilities require separate evidence.
 
-## Explore reports in the browser
+## Explore reports in the browser (AI-assisted passive companion)
 
-The static viewer ships with two explicitly fictional reports. It shows summary counts, listening-port observations, risk labels, response and risk filters, searchable host records and a comparison of the examples. It accepts NetAudit TXT files up to 1 MiB and downloads the filtered host records as JSON. Dashboard totals always reflect the entire selected report.
+The static viewer in `docs/` is an AI-assisted companion that ships with two explicitly fictional reports. It shows summary counts, listening-port observations, risk labels, response and risk filters, searchable host records, and a comparison of the examples. It accepts NetAudit TXT files up to 1 MiB and downloads the filtered host records as JSON. Dashboard totals always reflect the entire selected report.
 
-Import and export happen in the browser, without an upload or a server-side service. The viewer performs no TCP probing. Keep reports out of public commits and share them only with authorized recipients.
+Import and export happen strictly in the browser under a `connect-src 'none'` Content Security Policy, without uploads or a server-side service. The viewer performs no TCP probing and is not a network scanner. Keep real reports out of public commits and share them only with authorized recipients.
 
 [View the dark-mode mobile capture](screenshots/viewer-mobile.png).
 
